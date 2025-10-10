@@ -1,6 +1,7 @@
 import React, {useEffect, useMemo, useRef, useState, useCallback} from "react";
 import {supabase} from "../lib/supabase";
 import {useParams} from "react-router-dom";
+import RoomCreationPage from "@/pages/RoomCreationPage.tsx";
 
 // Types
 type Pt = { x: number; y: number };
@@ -407,17 +408,7 @@ export default function PaperFoldWarOnline() {
 
     if (!roomId) {
         return (
-            <div
-                className="w-full min-h-screen flex flex-col items-center justify-center gap-4 p-6 bg-[#0a0e1c] text-white">
-                <h1 className="text-2xl font-semibold">Paper Fold War — Online</h1>
-                <p className="opacity-80 max-w-md text-center">
-                    Create a room and share the link with a friend. When they join, presence assigns P1/P2
-                    automatically.
-                </p>
-                <button onClick={createRoom} className="px-5 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600">
-                    Create Room
-                </button>
-            </div>
+            <RoomCreationPage createRoom={createRoom} />
         );
     }
 
