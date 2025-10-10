@@ -40,7 +40,7 @@ export default function Games() {
         <div className="bg-black min-h-screen text-white">
             <section className="max-w-4xl mx-auto px-4 py-14">
                 <header className="mb-8">
-                    <h1 className="text-3xl font-bold">Games</h1>
+                    <h1 className="text-2xl font-bold">Games</h1>
                     <p className="text-slate-300 mt-2">
                         Small interactive experiments and mini-games I built. Click a card to play.
                     </p>
