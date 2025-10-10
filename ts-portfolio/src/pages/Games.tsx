@@ -17,7 +17,7 @@ const GAMES: Game[] = [
     {
         slug: "paper-fold-war",
         title: "Paper Fold War",
-        blurb: "Fold-and-scratch circle battle—hidden positions, mirrored hits.",
+        blurb: "The art of the scratch-card war. Predict your foe's move while hiding your own target in this unique, circular game of offense and defense.",
         route: "/games/paper-fold-war",
         status: "Playable",
         tech: ["React", "Canvas", "TypeScript"],
@@ -26,32 +26,19 @@ const GAMES: Game[] = [
     {
         slug: "paper-fold-war-online",
         title: "Paper Fold War (Online)",
-        blurb: "Create a room and share the link. Play across devices.",
+        blurb: "Take the war online! Challenge friends instantly across any device with real-time room creation and link sharing.",
         route: "/games/paper-fold-war/online",
         status: "Playable",
         tech: ["React", "Supabase Realtime"],
     },
-    // Add more games here
-    {
-        slug: "dots-and-boxes",
-        title: "Dots & Boxes",
-        blurb: "Classic grid capture—draw edges, complete boxes, outsmart the opponent.",
-        status: "WIP",
-        tech: ["React", "SVG"],
-    },
-    {
-        slug: "snake",
-        title: "Snake",
-        blurb: "Arcade snake with smooth controls and wrap-around mode.",
-        status: "WIP",
-        tech: ["React", "Canvas"],
-    },
+    // more games
+
 ];
 
 export default function Games() {
     return (
         <div className="bg-black min-h-screen text-white">
-            <section className="max-w-6xl mx-auto px-4 py-14">
+            <section className="max-w-4xl mx-auto px-4 py-14">
                 <header className="mb-8">
                     <h1 className="text-3xl font-bold">Games</h1>
                     <p className="text-slate-300 mt-2">
@@ -60,7 +47,7 @@ export default function Games() {
                 </header>
 
                 {/* Grid */}
-                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-2">
                     {GAMES.map((g) => {
                         const Wrapper: any = g.route ? Link : "a";
                         const wrapperProps = g.route
@@ -73,10 +60,11 @@ export default function Games() {
                             <li key={g.slug}>
                                 <Wrapper
                                     {...wrapperProps}
-                                    className="group block rounded-lg border border-white/10 bg-slate-900/40 hover:bg-slate-900/60 transition overflow-hidden"
+                                    // 1. ADD: h-full, flex, and flex-col for uniform card height
+                                    className="group block h-full rounded-lg border border-white/10 bg-slate-900/40 hover:bg-slate-900/60 transition overflow-hidden flex flex-col"
                                 >
                                     {/* Thumbnail / placeholder */}
-                                    <div className="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center">
+                                    <div className="aspect-video bg-gradient-to-br from-slate-800 to-slate-900 flex items-center justify-center flex-shrink-0">
                                         {g.thumb ? (
                                             <img
                                                 src={g.thumb}
@@ -88,18 +76,19 @@ export default function Games() {
                                         )}
                                     </div>
 
-                                    {/* Content */}
-                                    <div className="p-4">
+                                    {/* Content - 2. ADD: flex-grow to ensure it fills vertical space */}
+                                    <div className="p-4 flex-grow flex flex-col">
                                         <div className="flex items-start justify-between gap-3">
                                             <h3 className="text-lg font-semibold">{g.title}</h3>
                                             {g.external ? (
                                                 <ExternalLink className="w-4 h-4 text-white/50 group-hover:text-white/80" />
                                             ) : null}
                                         </div>
-                                        <p className="text-sm text-slate-300 mt-1">{g.blurb}</p>
+                                        {/* Optional: Add line-clamp-2 for blurb height consistency, if needed */}
+                                        <p className="text-sm text-slate-300 mt-1 mb-1">{g.blurb}</p>
 
-                                        {/* Meta */}
-                                        <div className="mt-3 flex flex-wrap items-center gap-2">
+                                        {/* Meta - 3. ADD: mt-auto to anchor tags to the bottom */}
+                                        <div className="mt-3 flex flex-wrap items-center gap-2 mt-auto">
                                             {g.status && (
                                                 <span
                                                     className={`text-[11px] px-2 py-0.5 rounded ${

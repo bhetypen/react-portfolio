@@ -9,6 +9,7 @@ export default function Navbar() {
         { label: "home", to: "/" },
         { label: "projects", to: "/projects" },
         { label: "games", to: "/games" },
+        { label: "tools", to: "/tools" },
         { label: "contact", to: "/contact" },
     ];
 

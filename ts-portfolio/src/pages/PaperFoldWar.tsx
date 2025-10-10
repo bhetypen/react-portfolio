@@ -177,8 +177,20 @@ export default function PaperFoldWar() {
             }
         };
 
-        if (phase.startsWith("P1")) drawCircles(p1Circles, "#5ee1ff");
-        if (phase.startsWith("P2")) drawCircles(p2Circles, "#ffa9f1");
+        //if (phase.startsWith("P1")) drawCircles(p1Circles, "#5ee1ff");
+        //if (phase.startsWith("P2")) drawCircles(p2Circles, "#ffa9f1");
+
+        const isWinningPhase = phase === "WIN_P1" || phase === "WIN_P2";
+
+        // Draw P1's circles
+        if (phase.startsWith("P1") || isWinningPhase) {
+            drawCircles(p1Circles, "#5ee1ff");
+        }
+
+        // Draw P2's circles
+        if (phase.startsWith("P2") || isWinningPhase) {
+            drawCircles(p2Circles, "#ffa9f1");
+        }
 
         // Hover preview (placement only)
         if ((phase === "P1_PLACE" || phase === "P2_PLACE") && hover) {

@@ -26,7 +26,7 @@ export default function Home() {
                     // example: scroll to about section or navigate
                     const el = document.getElementById("about");
                     if (el) el.scrollIntoView({ behavior: "smooth" });
-                    else navigate("/#about");
+                    else navigate("/games");
                 }}
                 onGoContact={() => navigate("/contact")}
                 onGoTools={() => navigate("/tools")}

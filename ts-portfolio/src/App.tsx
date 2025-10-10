@@ -9,6 +9,7 @@ import Contact from "@/pages/Contact.tsx";
 import Games from "@/pages/Games.tsx";
 import PaperFoldWarOnline from "@/pages/PaperFoldWarOnline.tsx"
 import PaperFoldWar from "@/pages/PaperFoldWar.tsx";
+import ToolsPage from "@/pages/Tools.tsx";
 
 export default function App() {
     return (
@@ -20,6 +21,7 @@ export default function App() {
                 <Route path="/privacy" element={<Privacy/>}/>
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/games" element={<Games/>}/>
+                <Route path="/tools" element={<ToolsPage/>}/>
                 <Route path="/games/paper-fold-war" element={<PaperFoldWar/>}/>
                 <Route path="/games/paper-fold-war/online" element={<PaperFoldWarOnline />} />
                 <Route path="/games/paper-fold-war/online/:roomId" element={<PaperFoldWarOnline />} />

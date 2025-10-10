@@ -33,29 +33,7 @@ export const fullstackProjects: Project[] = [
             github: "https://github.com/bhetypen/linzsouvenir-app",
         },
         thumbnail: "/images/ecommerce.png",
-    },
-    {
-        title: "Blog Platform",
-        description:
-            "Full-stack blogging platform with markdown editor, comments, and a GraphQL API backend.",
-        tags: ["Next.js", "GraphQL", "TailwindCSS", "Docker", "Caddy"],
-        links: {
-            demo: "https://example.com/blog",
-            github: "https://github.com/username/blog-platform",
-        },
-        thumbnail: "/images/projects/blog.png",
-    },
-    {
-        title: "Portfolio Nuxt",
-        description:
-            "Custom CMS backend with an admin dashboard to manage portfolio projects and site content.",
-        tags: ["Express.js", "MongoDB", "React", "Node.js"],
-        links: {
-            demo: "https://example.com/portfolio-cms",
-            github: "https://github.com/username/portfolio-cms",
-        },
-        thumbnail: "/images/portfolio-nuxt.png",
-    },
+    }
 ];
 
 export const frontendProjects: Project[] = [

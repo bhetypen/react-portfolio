@@ -65,10 +65,12 @@ export default function ProjectsTabs({ defaultTab = "fullstack" }: Props) {
 
                 <Tabs value={tab} onValueChange={(v) => setTab(v as ProjectTab)} className="w-full">
                     <TabsList className="grid grid-cols-2 w-full bg-black/30 border border-white/10 rounded-sm mb-6">
-                        <TabsTrigger value="fullstack" className="rounded-none border border-[#F59E0B]/50 data-[state=active]:bg-[#F59E0B] data-[state=active]:text-black data-[state=active]:shadow-[0_0_15px_#F59E0B] data-[state=inactive]:text-white hover:shadow-[0_0_10px_#F59E0B] transition">
+                        <TabsTrigger value="fullstack"
+                                     className="rounded-none border border-[#F59E0B]/50 data-[state=active]:bg-[#F59E0B] data-[state=active]:text-black data-[state=active]:shadow-[0_0_15px_#F59E0B] data-[state=inactive]:text-white hover:shadow-[0_0_10px_#F59E0B] transition">
                             Full-stack
                         </TabsTrigger>
-                        <TabsTrigger value="frontend" className="rounded-none border border-[#F59E0B]/50 data-[state=active]:bg-[#F59E0B] data-[state=active]:text-black data-[state=active]:shadow-[0_0_15px_#F59E0B] data-[state=inactive]:text-white hover:shadow-[0_0_10px_#F59E0B] transition">
+                        <TabsTrigger value="frontend"
+                                     className="rounded-none border border-[#F59E0B]/50 data-[state=active]:bg-[#F59E0B] data-[state=active]:text-black data-[state=active]:shadow-[0_0_15px_#F59E0B] data-[state=inactive]:text-white hover:shadow-[0_0_10px_#F59E0B] transition">
                             Frontend
                         </TabsTrigger>
                     </TabsList>
@@ -110,7 +112,18 @@ export default function ProjectsTabs({ defaultTab = "fullstack" }: Props) {
                         </div>
                     </TabsContent>
                 </Tabs>
+
+                <div className="mt-6 flex justify-end">
+                    <a
+                        href="/"
+                        className="inline-block px-4 py-2 border border-white/30 rounded-sm hover:bg-white/10 transition hover:bg-amber-600 hover:shadow-[0_0_10px_#F59E0B]"
+                    >
+                        Back to Home →
+                    </a>
+                </div>
             </SquareSection>
+
+
         </div>
     );
 }
