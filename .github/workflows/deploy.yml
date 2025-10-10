@@ -1,14 +1,14 @@
-name: Build & Deploy a subfolder to Hostinger
+name: Build & Deploy subfolder to Hostinger
 on:
   push:
-    branches: [ master ]   # change if your default branch is different
+    branches: [ main, master ]
   workflow_dispatch:
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      APP_DIR: portfolio-react   # <-- change to the folder you want (e.g. ts-portfolio)
+      APP_DIR: ts-portfolio   # <-- CHANGE THIS to your folder
 
     steps:
       - name: Checkout
@@ -23,8 +23,6 @@ jobs:
         working-directory: ${{ env.APP_DIR }}
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm i; fi
-          # CRA: "npm run build" -> build/
-          # Vite: "npm run build" -> dist/
           npm run build
 
       - name: Prepare deploy artifacts
@@ -35,10 +33,9 @@ jobs:
           elif [ -d "${{ env.APP_DIR }}/dist" ]; then
             cp -r "${{ env.APP_DIR }}/dist/"* deploy/
           else
-            # fallback: deploy folder contents (static site)
             cp -r "${{ env.APP_DIR }}/"* deploy/
           fi
-          # ensure .htaccess is included if present at repo root
+          # include .htaccess if you add one at repo root
           [ -f ".htaccess" ] && cp .htaccess deploy/.htaccess || true
 
       - name: FTP Deploy
@@ -50,4 +47,4 @@ jobs:
           port: ${{ secrets.FTP_PORT }}
           local-dir: deploy/
           server-dir: ${{ secrets.FTP_DEST_DIR }}
-        
+          # dangerous-clean-slate: true
